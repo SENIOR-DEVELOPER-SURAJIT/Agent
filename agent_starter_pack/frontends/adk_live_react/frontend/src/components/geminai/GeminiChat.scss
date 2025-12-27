@@ -1,0 +1,44 @@
+.geminiChat {
+  width: 100%;
+  max-width: 900px;
+  margin: 2rem auto;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 72vh;
+  overflow: hidden;
+}
+.geminiChat .header {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+}
+.geminiChat .top { display:flex; justify-content:space-between; align-items:center; padding: .75rem 1rem; }
+.geminiChat .title { display:flex; gap: .75rem; align-items:center }
+.geminiChat .avatar { width:44px; height:44px; border-radius:8px; background:#1a73e8; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700 }
+.geminiChat .name { font-weight:700 }
+.geminiChat .desc { font-size: .85rem; color:#666 }
+.geminiChat .controls { display:flex; gap:.5rem; align-items:center }
+.geminiChat .controls select, .geminiChat .controls button { padding:.4rem .6rem; border-radius:6px; border:1px solid #ddd }
+
+.geminiChat .body { display:flex; flex:1 1 auto; overflow:hidden }
+.geminiChat .examples { width:240px; border-right:1px solid #eee; padding: 1rem; display:flex; flex-direction:column; gap:.5rem; background:#fbfbfd }
+.geminiChat .exTitle { font-weight:600; margin-bottom:.5rem }
+.geminiChat .example { text-align:left; padding:.45rem .6rem; border-radius:6px; background:#fff; border:1px solid #eee }
+
+.geminiChat .chatArea { flex:1; display:flex; flex-direction:column }
+.geminiChat .messages { padding: 1rem; flex:1; overflow:auto; background: linear-gradient(180deg,#fff,#fbfbfd) }
+.geminiChat .msg { display:flex; flex-direction:column; margin-bottom: .75rem; max-width:80% }
+.geminiChat .msg.user { margin-left:auto; align-items:flex-end }
+.geminiChat .msg.assistant { margin-right:auto; align-items:flex-start }
+.geminiChat .msg .meta { font-size:.72rem; color:#777; margin-bottom:.25rem }
+.geminiChat .bubble { padding: .6rem .9rem; border-radius:10px; font-size:.95rem }
+.geminiChat .msg.user .bubble { background:#1a73e8; color:#fff; border-bottom-right-radius:4px }
+.geminiChat .msg.assistant .bubble { background:#f1f3f4; color:#111 }
+
+.geminiChat .composer { padding: .75rem; border-top:1px solid #eee; display:flex; gap:.5rem }
+.geminiChat .composer input { flex:1; padding:.6rem .8rem; border-radius:8px; border:1px solid #ddd }
+.geminiChat .composer button { padding:.6rem .9rem; border-radius:8px; border:none; background:#1a73e8; color:#fff }
+
+.geminiChat.enhanced { box-shadow: 0 6px 18px rgba(20,30,40,0.06) }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>helpful_assistant UI</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 2rem;
+      }
+      label,
+      select,
+      input {
+        display: block;
+        margin: 0.5rem 0;
+      }
+      button {
+        margin-top: 0.75rem;
+      }
+      #out {
+        white-space: pre-wrap;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>helpful_assistant</h1>
+    <form id="form">
+      <label for="tool">Tool</label>
+      <select id="tool" name="tool">
+        <option value="weather">weather</option>
+        <option value="time">time</option>
+        <option value="echo">echo</option>
+      </select>
+      <label for="arg">Argument</label>
+      <input id="arg" name="arg" value="San Francisco" />
+      <button type="submit">Call</button>
+    </form>
+    <div id="out"></div>
+    <script>
+      const form = document.getElementById("form");
+      const out = document.getElementById("out");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        out.textContent = "Calling...";
+        const res = await fetch("/call", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.error) out.textContent = "Error: " + data.error;
+        else out.textContent = "Result: " + data.result;
+      });
+    </script>
+  </body>
+</html>
